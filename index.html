@@ -6,30 +6,30 @@
   <title>Nontransitive Dice Roller</title>
   <style>
     :root{
-      --size: 120px;
+      --size: min(25vw, 120px);
       --half: calc(var(--size) / 2);
       --bg: linear-gradient(180deg,#0f172a,#071033);
     }
     html,body{height:100%;}
     body{
-      margin:0;display:flex;align-items:center;justify-content:center;
+      margin:0;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;
       font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
       background: var(--bg); color:#fff;
     }
-    .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;width:95%;max-width:1200px;padding:20px;}
+    .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;width:100%;max-width:1200px;padding:10px;box-sizing:border-box;}
 
-    .dice-box{background:#111827;border-radius:16px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,0.6);display:flex;flex-direction:column;align-items:center;}
-    h2{margin:0 0 10px;font-size:16px;text-align:center}
+    .dice-box{background:#111827;border-radius:16px;padding:12px;box-shadow:0 8px 20px rgba(0,0,0,0.6);display:flex;flex-direction:column;align-items:center;}
+    h2{margin:0 0 8px;font-size:14px;text-align:center;}
 
-    .stage{width:var(--size);height:var(--size);perspective:1000px;margin-bottom:10px;}
+    .stage{width:var(--size);height:var(--size);perspective:1000px;margin-bottom:8px;}
     .scene{width:var(--size);height:var(--size);position:relative;transform-style:preserve-3d;transition: transform 1.4s cubic-bezier(.2,.9,.3,1);}
     .cube-face{
       position:absolute;width:var(--size);height:var(--size);display:flex;align-items:center;justify-content:center;
       backface-visibility:hidden;border-radius:8px; background:#fff; box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
     }
 
-    .pips{width:80%;height:80%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;align-items:center;justify-items:center;}
-    .pip{width:14px;height:14px;border-radius:50%;background:#111827;}
+    .pips{width:80%;height:80%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;align-items:center;justify-items:center;}
+    .pip{width:10px;height:10px;border-radius:50%;background:#111827;}
 
     .face-1{ transform: translateZ(var(--half)); }
     .face-6{ transform: rotateY(180deg) translateZ(var(--half)); }
@@ -38,9 +38,11 @@
     .face-3{ transform: rotateX(90deg) translateZ(var(--half)); }
     .face-4{ transform: rotateX(-90deg) translateZ(var(--half)); }
 
-    .btn{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;margin-top:8px;}
+    .btn{background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:600;margin-top:6px;font-size:13px;}
     .btn:active{transform:translateY(1px);}
-    .result{margin-top:6px;font-size:20px;font-weight:bold;}
+    .result{margin-top:4px;font-size:16px;font-weight:bold;}
+
+    footer{margin-top:10px;width:95%;max-width:1200px;text-align:right;font-size:11px;color:rgba(255,255,255,0.6);}
   </style>
 </head>
 <body>
@@ -73,6 +75,8 @@
       <div class="result">—</div>
     </div>
   </div>
+
+  <footer>Website by Maxwell Ward</footer>
 
   <script>
     const diceConfigs = {
